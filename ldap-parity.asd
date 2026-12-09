@@ -1,7 +1,7 @@
 (defsystem "ldap-parity"
   :version "0.1.0"
   :description "Interop canary: ldap-protocol vs dockerized OpenLDAP"
-  :author "egao1980"
+  :author "Nikolai Matiushev"
   :license "MIT"
   :depends-on ("ldap-protocol"
                "usocket"
