@@ -16,7 +16,7 @@
   :in-order-to ((test-op (test-op "ldap-parity/tests"))))
 
 (defsystem "ldap-parity/tests"
-  :depends-on ("ldap-parity" "rove")
+  :depends-on ("ldap-parity" (:version "rove" "0.15.1") (:version "rove-fixtures" "0.1.2"))
   :pathname "tests"
   :serial t
   :components ((:file "package")
