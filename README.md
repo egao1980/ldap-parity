@@ -1,6 +1,6 @@
 # ldap-parity
 
-Interop canary: **[`ldap-protocol`](https://github.com/egao1980/ldap-protocol)** vs dockerized **OpenLDAP**. Bind and search reuse the protocol request GFs; add uses the protocol BER writers (wire `ldap-add` is not in wave-1). Responses are decoded here.
+This canary tests [`ldap-protocol`](https://github.com/egao1980/ldap-protocol) against OpenLDAP in Docker. It uses the public request encoders for bind, search and unbind and the BER writers for add. It checks each response against the current request ID and operation before proceeding.
 
 Mock/in-memory coverage stays in `ldap-protocol`. This repo is **live interop** only.
 
