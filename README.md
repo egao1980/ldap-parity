@@ -1,6 +1,6 @@
 # ldap-parity
 
-This canary tests [`ldap-protocol`](https://github.com/egao1980/ldap-protocol) against OpenLDAP in Docker. It uses the public request encoders for bind, search and unbind and the BER writers for add. It checks each response against the current request ID and operation before proceeding.
+This canary tests [`ldap-protocol`](https://github.com/egao1980/ldap-protocol) against OpenLDAP in Docker. It uses the public request encoders (bind, search, add, unbind). It checks each response against the current request ID and operation before proceeding.
 
 Mock/in-memory coverage stays in `ldap-protocol`. This repo is **live interop** only.
 

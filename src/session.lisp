@@ -1,33 +1,5 @@
 (in-package #:ldap-parity)
 
-(defun encode-ldap-add-request (&key (message-id 1) dn attributes)
-  "AddRequest (APPLICATION 8) using ldap-protocol BER writers."
-  (flet ((vals-of (pair)
-           (let ((v (cdr pair)))
-             (cond
-               ((null v) nil)
-               ((and (consp v) (consp (car v))) (car v))
-               ((listp v) v)
-               (t (list v))))))
-    (let ((request
-            (ldap-protocol:ber-encode-sequence
-             (ldap-protocol:ber-encode-octet-string dn)
-             (apply #'ldap-protocol:ber-encode-sequence
-                    (mapcar
-                     (lambda (pair)
-                       (ldap-protocol:ber-encode-sequence
-                        (ldap-protocol:ber-encode-octet-string (string (car pair)))
-                        (apply #'ldap-protocol:ber-encode-set
-                               (mapcar (lambda (val)
-                                         (ldap-protocol:ber-encode-octet-string
-                                          (princ-to-string val)))
-                                       (vals-of pair)))))
-                     attributes)))))
-      ;; AddRequest is an implicitly tagged SEQUENCE, constructed APPLICATION 8.
-      (setf (aref request 0) #x68)
-      (ldap-protocol:ber-encode-sequence
-       (ldap-protocol:ber-encode-integer message-id) request))))
-
 (defun %raise-result (plist)
   (let ((code (or (getf plist :result-code) 80)))
     (unless (zerop code)
@@ -73,10 +45,11 @@
             do (push msg entries)
             finally (%raise-result msg))
       (when add-dn
-        (send #'encode-ldap-add-request :dn add-dn
-                                        :attributes '(("objectClass" "inetOrgPerson")
-                                                      ("cn" "canary")
-                                                      ("sn" "Parity")))
+        (send #'ldap-protocol:encode-ldap-add-request
+              :dn add-dn
+              :attributes '(("objectClass" "inetOrgPerson")
+                            ("cn" "canary")
+                            ("sn" "Parity")))
         (%raise-result (receive :add-response)))
       (send #'ldap-protocol:encode-ldap-unbind-request)
       (nreverse entries))))
