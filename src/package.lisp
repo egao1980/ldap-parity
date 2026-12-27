@@ -8,7 +8,6 @@
            #:ldap-reachable-p
            #:read-ldap-pdu
            #:decode-ldap-message
-           #:encode-ldap-add-request
            #:call-with-ldap-connection
            #:ldap-bind-search-add
            #:print-matrix))
